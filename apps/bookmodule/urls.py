@@ -15,4 +15,6 @@ urlpatterns = [
     path('html5/tables/', views.tables_view, name="books.tables"),
 
     path('search/', views.search_books, name="books.search"),
+    path('simple/query/', views.simple_query, name="books.simple_query"),
+    path('complex/query/', views.complex_query, name="books.complex_query"),
 ]
