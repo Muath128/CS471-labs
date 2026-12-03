@@ -1,0 +1,17 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Lab 9 - Task 4 {% endblock title %}
+
+{% block content %}
+<h2>Price Summary per Publisher</h2>
+<ul>
+    {% for pub in publishers %}
+        <li>
+            <strong>{{ pub.name }}</strong> —
+            Avg: {{ pub.avg_price|floatformat:2|default:"N/A" }},
+            Min: {{ pub.min_price|default:"N/A" }},
+            Max: {{ pub.max_price|default:"N/A" }}
+        </li>
+    {% endfor %}
+</ul>
+{% endblock content %}

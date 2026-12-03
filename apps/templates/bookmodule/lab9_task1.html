@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Lab 9 - Task 1 {% endblock title %}
+
+{% block content %}
+<h2>Books & Availability Percentage (Total Stock: {{ total_stock }})</h2>
+<ul>
+    {% for book in books %}
+        <li>{{ book.title }} — Qty: {{ book.quantity }} ({{ book.availability_pct }}%)</li>
+    {% endfor %}
+</ul>
+{% endblock content %}

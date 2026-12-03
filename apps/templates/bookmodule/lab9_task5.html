@@ -1,0 +1,16 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Lab 9 - Task 5 {% endblock title %}
+
+{% block content %}
+<h2>Publishers & Highly Rated Books</h2>
+<ul>
+    {% for pub in publishers %}
+        <li>
+            <strong>{{ pub.name }}</strong> —
+            Highly Rated Books: {{ pub.high_rated_count }},
+            Quantity: {{ pub.total_quantity|default:0 }}
+        </li>
+    {% endfor %}
+</ul>
+{% endblock content %}
