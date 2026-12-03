@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Lab 8 - Task 5 Stats {% endblock title %}
+
+{% block content %}
+<h2>Book Statistics</h2>
+<ul>
+    <li><strong>Number of books:</strong> {{ stats.total_books }}</li>
+    <li><strong>Total price:</strong> {{ stats.total_price }}</li>
+    <li><strong>Average price:</strong> {{ stats.avg_price }}</li>
+    <li><strong>Maximum price:</strong> {{ stats.max_price }}</li>
+    <li><strong>Minimum price:</strong> {{ stats.min_price }}</li>
+</ul>
+{% endblock content %}
