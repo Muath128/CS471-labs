@@ -1,0 +1,46 @@
+{% extends "layouts/base.html" %}
+{% block title %} Part 1 - Books List {% endblock title %}
+
+{% block content %}
+<h2>Books List (Part 1)</h2>
+<p><a href="{% url 'books.lab9_part1.addbook' %}">+ Add New Book</a></p>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Rating</th>
+            <th>Publisher</th>
+            <th>Authors</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.price }}</td>
+            <td>{{ book.quantity }}</td>
+            <td>{{ book.rating }}</td>
+            <td>{{ book.publisher.name|default:"None" }}</td>
+            <td>
+                {% for author in book.authors.all %}
+                    {{ author.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    None
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{% url 'books.lab9_part1.editbook' book.id %}">Edit</a> |
+                <a href="{% url 'books.lab9_part1.deletebook' book.id %}"
+                   onclick="return confirm('Delete this book?');">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock content %}

@@ -1,0 +1,36 @@
+{% extends "layouts/base.html" %}
+{% block title %} Part 1 - Edit Book {% endblock title %}
+
+{% block content %}
+<h2>Edit Book (Part 1)</h2>
+<form method="post">
+    {% csrf_token %}
+    <p><label>Title:</label><br><input type="text" name="title" value="{{ book.title }}" required></p>
+    <p><label>Price:</label><br><input type="number" step="0.01" name="price" value="{{ book.price }}" required></p>
+    <p><label>Quantity:</label><br><input type="number" name="quantity" value="{{ book.quantity }}" required></p>
+    <p><label>Rating:</label><br><input type="number" name="rating" value="{{ book.rating }}" required></p>
+    <p>
+        <label>Publisher:</label><br>
+        <select name="publisher">
+            <option value="">-- None --</option>
+            {% for pub in publishers %}
+                <option value="{{ pub.id }}" {% if book.publisher_id == pub.id %}selected{% endif %}>
+                    {{ pub.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+    <p>
+        <label>Authors:</label><br>
+        <select name="authors" multiple>
+            {% for author in authors %}
+                <option value="{{ author.id }}" {% if author.id in selected_author_ids %}selected{% endif %}>
+                    {{ author.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+    <button type="submit">Update Book</button>
+</form>
+<p><a href="{% url 'books.lab9_part1.listbooks' %}">Back to List</a></p>
+{% endblock content %}
